@@ -1,0 +1,71 @@
+"""Zero-trust input security gateway, SkillSpec HITL contracts, and hash-chained audit log."""
+
+from __future__ import annotations
+
+from muse_skills.security.audit import (
+    AuditLogEntry,
+    AuditVerdict,
+    HashChainedAuditLog,
+    ensure_secure_directory,
+    get_effective_permission_mode,
+    read_secure_file_0600,
+    set_permission_mode,
+    verify_directory_0700,
+    verify_file_0600,
+    write_secure_file_0600,
+)
+from muse_skills.security.contracts import (
+    CLOSED_LOOP_PLATFORMS,
+    ChannelMode,
+    HighRiskAction,
+    SkillSpec,
+    classify_high_risk_action,
+    enforce_action_gate,
+    normalize_platform_id,
+    render_local_secret_output,
+    validate_skill_snapshot,
+)
+from muse_skills.security.gateway import (
+    GuardedSnapshot,
+    SanitizedInput,
+    assert_no_credentials,
+    compute_sha3_256_hex,
+    guard_file_input,
+    guard_snapshot_input,
+    inspect_and_sanitize_input,
+    is_valid_cn_id18,
+    is_valid_luhn_bank_card,
+    redact_pii,
+)
+
+__all__ = [
+    "CLOSED_LOOP_PLATFORMS",
+    "AuditLogEntry",
+    "AuditVerdict",
+    "ChannelMode",
+    "GuardedSnapshot",
+    "HashChainedAuditLog",
+    "HighRiskAction",
+    "SanitizedInput",
+    "SkillSpec",
+    "assert_no_credentials",
+    "classify_high_risk_action",
+    "compute_sha3_256_hex",
+    "enforce_action_gate",
+    "ensure_secure_directory",
+    "get_effective_permission_mode",
+    "guard_file_input",
+    "guard_snapshot_input",
+    "inspect_and_sanitize_input",
+    "is_valid_cn_id18",
+    "is_valid_luhn_bank_card",
+    "normalize_platform_id",
+    "read_secure_file_0600",
+    "redact_pii",
+    "render_local_secret_output",
+    "set_permission_mode",
+    "validate_skill_snapshot",
+    "verify_directory_0700",
+    "verify_file_0600",
+    "write_secure_file_0600",
+]
